@@ -1,0 +1,16 @@
+{
+ "users": [
+  {
+   "username": "admin",
+   "hash": "a340f10ede0e8227cba9057a456f3ee1e027c0d8671712737fe73101aa4d3c3e",
+   "name": "Owner",
+   "role": "owner"
+  },
+  {
+   "username": "staff",
+   "hash": "9690712d9c7bb3bd44463dcd3b16652388f7c9eb34a2688f4e7505b30be8ad90",
+   "name": "Staff",
+   "role": "staff"
+  }
+ ]
+}

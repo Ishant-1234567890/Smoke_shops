@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c1020">
+<title>Orders | Pulse Stock</title>
+<link rel="stylesheet" href="style.css">
+<script src="common.js"></script><script>guard(["owner","staff"])</script>
+</head>
+<body>
+<header class="top" id="top"></header>
+<h2 class="sec">Order list</h2>
+<div class="addrow wrap"><label class="storelab">Store <select id="store" aria-label="Store"></select></label></div>
+<div class="addrow wrap"><input id="on" list="olist" placeholder="Type a product (vapes, cigarettes, ZYN, papers…)" aria-label="Product to order" autocomplete="off"><input id="oq" type="number" inputmode="numeric" min="1" value="1" class="qty" aria-label="Quantity"><button id="oadd" class="primary">Add</button></div>
+<datalist id="olist"></datalist>
+<p id="oinfo" class="hint wrap" aria-live="polite"></p>
+<div class="tabs three wrap fl" id="tf" role="group" aria-label="Show"><button data-f="open" class="on">To order</button><button data-f="done">Previous orders</button></div>
+<div id="copybar" class="btnrow wrap"><button id="copy">Copy list</button><button id="share" class="ghost">Text / share</button></div>
+<p id="cmsg" class="formmsg wrap" role="status" hidden></p>
+<div id="datebar" class="wrap addrow" hidden><input id="dsel" type="date" aria-label="Show orders from this date"><button id="dclr" class="ghost">All dates</button></div>
+<div id="olistbox" class="wrap"></div>
+<details class="wrap newv"><summary>Add a new product to the stock list</summary>
+  <div class="addrow"><input id="vn" placeholder="Product name" aria-label="Product name" autocomplete="off"><select id="vc" aria-label="Category"></select><input id="vl" list="lines" value="" placeholder="Line / brand" aria-label="Line or brand"><button id="vadd" class="primary">Add</button></div>
+  <datalist id="lines"></datalist><p id="vmsg" class="formmsg" role="status" hidden></p>
+</details>
+<script src="todo.js"></script>
+</body>
+</html>

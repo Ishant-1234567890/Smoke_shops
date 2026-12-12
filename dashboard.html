@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c1020">
+<title>Dashboard | Pulse Stock</title>
+<link rel="stylesheet" href="style.css">
+<script src="common.js"></script><script>guard(["owner"])</script>
+</head>
+<body>
+<header class="top" id="top"></header>
+<h1 class="pr">Pulse Stock · Dashboard report</h1>
+<section id="kpis" class="kpis" aria-live="polite"></section>
+<div class="sechead"><h2 class="sec">Trending</h2>
+  <div class="tabs per" id="per" role="group" aria-label="Period"><button data-m="h24">24 h</button><button data-m="d7" class="on">7 days</button><button data-m="d30">30 days</button></div></div>
+<p class="hint wrap">Units sold in every category. Tap the graph to see the top 10.</p>
+<section id="catchart" class="card wrap tappable" role="button" tabindex="0" aria-label="Units sold by category. Tap to see the top 10"></section>
+<h2 class="sec">Locations</h2>
+<section id="locs" class="locs"></section>
+<div class="foot" id="foot"><button id="pdf">Download PDF</button></div>
+<script src="dashboard.js"></script>
+</body>
+</html>

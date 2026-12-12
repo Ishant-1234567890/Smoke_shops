@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c1020">
+<title>Tracking | Pulse Stock</title>
+<link rel="stylesheet" href="style.css">
+<script src="common.js"></script><script>guard(["owner"])</script>
+</head>
+<body>
+<header class="top" id="top"></header>
+<h2 class="sec">Track a product</h2>
+<p class="hint wrap">Pick a product to watch how fast it sells. Tap a card to open its report. It stays here until you stop tracking it.</p>
+<div class="addrow wrap"><input id="tq" list="vlist" placeholder="Start typing a name" aria-label="Product to track" autocomplete="off"><button id="tadd" class="primary">Track</button></div>
+<datalist id="vlist"></datalist>
+<p id="tmsg" class="formmsg wrap" role="status" hidden></p>
+<section id="cards" class="trklist wrap"></section>
+<script src="track.js"></script>
+</body>
+</html>

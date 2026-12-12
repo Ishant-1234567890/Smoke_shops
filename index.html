@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d3fff">
+<title>Sign in | Pulse Stock</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="login">
+<canvas id="smoke" aria-hidden="true"></canvas>
+<section class="login-card">
+  <img class="logo" src="logo.svg" alt="Pulse logo" width="84" height="84">
+  <h1>Pulse stock</h1>
+  <p class="sub">Sign in to check and update your shop’s stock.</p>
+  <form id="f" autocomplete="on">
+    <label for="u">Username</label>
+    <input id="u" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" required>
+    <label for="p">Password</label>
+    <input id="p" name="password" type="password" autocomplete="current-password" required>
+    <label class="rem"><input type="checkbox" id="rem" checked> Remember me on this phone</label>
+    <p id="err" role="alert" hidden></p>
+    <button class="primary" type="submit">Sign in</button>
+  </form>
+</section>
+<script src="common.js"></script>
+<script src="smoke.js"></script>
+<script>
+const _u = me(); if (_u) location.replace(_u.role === "owner" ? "dashboard.html" : "shops.html");
+try { const r = JSON.parse(localStorage.getItem("pulse-remember") || "null"); if (r) { document.getElementById("u").value = r.u; document.getElementById("p").value = r.p; } else document.getElementById("rem").checked = false; } catch (e) {}
+const err = m => { const e = document.getElementById("err"); e.textContent = m; e.hidden = !m; };
+document.getElementById("f").addEventListener("submit", async ev => {
+  ev.preventDefault(); err("");
+  const u = document.getElementById("u").value.trim().toLowerCase();
+  const p = document.getElementById("p").value;
+  try {
+    const { users } = await loadJSON("data/users.json", "users");
+    const h = await sha256(u + ":" + p);
+    const m = users.find(x => x.username === u && x.hash === h);
+    if (!m) return err("Wrong username or password. Check both and try again.");
+    try { if (document.getElementById("rem").checked) localStorage.setItem("pulse-remember", JSON.stringify({ u: document.getElementById("u").value.trim(), p })); else localStorage.removeItem("pulse-remember"); } catch (e) {}
+    sessionStorage.setItem("bt-user", JSON.stringify({name:m.name,role:m.role,loc:m.loc}));
+    location.replace(m.role === "owner" ? "dashboard.html" : "shops.html");
+  } catch (e) {
+    err(e.message === "secure"
+      ? "Sign-in needs a secure page. Open the site from its https:// link."
+      : "Could not load the user list. Check that data/users.json is uploaded.");
+  }
+});
+</script>
+</body>
+</html>
