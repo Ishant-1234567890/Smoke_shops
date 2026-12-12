@@ -35,3 +35,4 @@ Edits, sales history, tracking and orders are saved only in the browser of the p
 
 ## Passwords
 Hashes of `username:password` are in `data/users.json` (`printf 'admin:NewPass' | sha256sum`). Remember me stores the password in plain text on that device, and this login is only a casual lock on GitHub Pages.
+# Smoke_shops
